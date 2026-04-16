@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herhaalrecept aanvragen — Mathenesser Apotheek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F1EA;
+    --bg-warm: #EDE5D6;
+    --cream: #FAF6EE;
+    --ink: #1F2418;
+    --ink-soft: #4A4F42;
+    --accent: #2C5F4B;
+    --accent-dark: #1E4234;
+    --terracotta: #C17B5C;
+    --gold: #B8935A;
+    --line: #D8CFC0;
+    --error: #B44A4A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Top strip */
+  .top-strip {
+    background: var(--accent-dark);
+    color: var(--cream);
+    font-size: 13px;
+    padding: 10px 0;
+  }
+  .top-strip-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .top-strip a { color: var(--cream); opacity: .85; }
+  .top-strip-contact { display: flex; gap: 24px; }
+
+  /* Header */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    font-style: italic;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+  }
+  nav a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--cream) !important;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 32px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .breadcrumb a { color: var(--accent); }
+  .breadcrumb span { margin: 0 8px; opacity: 0.5; }
+
+  /* Page header */
+  .page-header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px 32px;
+  }
+  .page-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .page-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin-bottom: 20px;
+    max-width: 900px;
+  }
+  .page-header h1 em { font-style: italic; color: var(--accent); }
+  .page-header p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  /* Info bar */
+  .info-bar {
+    background: var(--bg-warm);
+    padding: 24px;
+    border-radius: 4px;
+    margin: 40px auto 0;
+    max-width: 1216px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .info-bar-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .info-bar-text {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .info-bar-text strong { color: var(--ink); }
+
+  /* Main */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px 120px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* Form */
+  .form-wrap {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 48px;
+  }
+  .form-section {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .form-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .form-section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .form-section-number {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--terracotta);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .form-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field-full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field label::after {
+    content: attr(data-hint);
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--ink);
+    transition: border-color .2s, background .2s;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--cream);
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+
+  /* Medicine rows */
+  .med-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .med-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: border-color .2s;
+  }
+  .med-row:focus-within { border-color: var(--accent); }
+  .med-num {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+    min-width: 28px;
+  }
+  .med-row input {
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    font-size: 15px;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .med-row input:focus { outline: none; }
+  .med-row-remove {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    padding: 6px;
+    border-radius: 50%;
+    transition: background .2s, color .2s;
+  }
+  .med-row-remove:hover { background: var(--bg-warm); color: var(--error); }
+  .add-med {
+    background: transparent;
+    border: 1.5px dashed var(--line);
+    color: var(--accent);
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .add-med:hover { border-color: var(--accent); background: var(--bg); }
+
+  /* Radio group */
+  .radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .radio-option {
+    position: relative;
+  }
+  .radio-option input { position: absolute; opacity: 0; }
+  .radio-option label {
+    display: block;
+    padding: 20px;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .radio-option input:checked + label {
+    border-color: var(--accent);
+    background: var(--cream);
+  }
+  .radio-option label strong {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .radio-option label span {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* Submit */
+  .submit-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .submit-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    max-width: 400px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--cream);
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  /* Sidebar */
+  aside {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .side-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px;
+  }
+  .side-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .side-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .side-dark {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+  }
+  .side-dark h3 { color: var(--cream); }
+  .side-dark h3 em { color: var(--gold); font-style: italic; }
+  .side-dark p { color: var(--cream); opacity: 0.8; }
+  .side-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .side-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .side-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-warm);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .side-dark .side-step-num {
+    background: rgba(184, 147, 90, 0.2);
+    color: var(--gold);
+  }
+  .side-step-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .side-step-text strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .side-dark .side-step-text strong { color: var(--cream); }
+
+  .contact-card {
+    background: var(--bg-warm);
+    padding: 28px;
+    border-radius: 4px;
+  }
+  .contact-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 32px 32px;
+    font-size: 14px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0.75;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; gap: 40px; }
+    aside { position: static; }
+    .field-grid { grid-template-columns: 1fr; }
+    .radio-group { grid-template-columns: 1fr; }
+    .form-wrap { padding: 32px 24px; }
+    nav ul { display: none; }
+    nav ul.nav-mini { display: flex; gap: 16px; }
+    nav ul.nav-mini li:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top strip -->
+<div class="top-strip">
+  <div class="top-strip-inner">
+    <div>Mathenesserweg, Rotterdam-West · Ma–Vr 08:30–17:30</div>
+    <div class="top-strip-contact">
+      <a href="tel:0104259033">📞 010 – 425 90 33</a>
+      <a href="mailto:mathenesserapotheek@ezorg.nl">✉ mathenesserapotheek@ezorg.nl</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">M</span>
+      <span>Mathenesser Apotheek</span>
+    </a>
+    <nav>
+      <ul class="nav-mini">
+        <li><a href="over-ons.html">Over ons</a></li>
+        <li><a href="herhaalrecept.html">Herhaalrecepten</a></li>
+        <li><a href="index.html#diensten">Diensten</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#" class="nav-cta">Inschrijven</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a> <span>›</span> Herhaalrecepten <span>›</span> Eenmalig aanvragen
+</div>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="page-eyebrow">Herhaalrecepten</div>
+  <h1>Vraag uw <em>herhaalrecept</em> eenvoudig online aan.</h1>
+  <p>Vul het formulier hieronder in. Heeft u uw aanvraag vóór 14:00 uur ingediend op een werkdag? Dan liggen uw medicijnen de volgende werkdag vanaf 11:00 uur voor u klaar.</p>
+
+  <div class="info-bar">
+    <div class="info-bar-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div class="info-bar-text">
+      <strong>Heeft u uw medicijn direct nodig?</strong> Bel ons op 010 – 425 90 33 of kom langs. Nieuwe medicijnen of spoedgevallen kunt u dezelfde dag nog ophalen of thuis laten bezorgen.
+    </div>
+  </div>
+</div>
+
+<!-- Main form + sidebar -->
+<main>
+
+  <div class="form-wrap">
+    <form>
+
+      <!-- Section 1: Persoonsgegevens -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <span class="form-section-number">01 / 04</span>
+          <h2>Uw gegevens</h2>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="fname">Voornaam</label>
+            <input type="text" id="fname" name="fname" placeholder="Fatima" required>
+          </div>
+          <div class="field">
+            <label for="lname">Achternaam</label>
+            <input type="text" id="lname" name="lname" placeholder="El Amrani" required>
+          </div>
+          <div class="field">
+            <label for="bday" data-hint="(dd-mm-jjjj)">Geboortedatum</label>
+            <input type="text" id="bday" name="bday" placeholder="15-03-1962" required>
+          </div>
+          <div class="field">
+            <label for="bsn" data-hint="(optioneel)">BSN</label>
+            <input type="text" id="bsn" name="bsn" placeholder="123456789">
+          </div>
+          <div class="field">
+            <label for="phone">Telefoonnummer</label>
+            <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" placeholder="uw@email.nl" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Medicijnen -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <span class="form-section-number">02 / 04</span>
+          <h2>Welke medicijnen heeft u nodig?</h2>
+        </div>
+
+        <div class="med-list" id="med-list">
+          <div class="med-row">
+            <div class="med-num">01</div>
+            <input type="text" placeholder="Naam en sterkte, bijv. Metformine 500 mg">
+            <button type="button" class="med-row-remove" aria-label="Verwijderen">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="med-row">
+            <div class="med-num">02</div>
+            <input type="text" placeholder="Naam en sterkte, bijv. Simvastatine 20 mg">
+            <button type="button" class="med-row-remove" aria-label="Verwijderen">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="add-med" style="margin-top: 16px;">+ Nog een medicijn toevoegen</button>
+      </div>
+
+      <!-- Section 3: Aflevering -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <span class="form-section-number">03 / 04</span>
+          <h2>Hoe wilt u uw medicijnen ontvangen?</h2>
+        </div>
+
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="delivery-pickup" name="delivery" checked>
+            <label for="delivery-pickup">
+              <strong>Ophalen bij de apotheek</strong>
+              <span>Mathenesserweg, Rotterdam. Ma–Vr 08:30–17:30.</span>
+            </label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="delivery-home" name="delivery">
+            <label for="delivery-home">
+              <strong>Thuis laten bezorgen</strong>
+              <span>Gratis bezorging door heel Rotterdam.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field field-full" style="margin-top: 24px;">
+          <label for="address" data-hint="(alleen bij bezorgen)">Bezorgadres</label>
+          <input type="text" id="address" name="address" placeholder="Straat, huisnummer, postcode, plaats">
+        </div>
+      </div>
+
+      <!-- Section 4: Opmerkingen -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <span class="form-section-number">04 / 04</span>
+          <h2>Nog iets wat wij moeten weten?</h2>
+        </div>
+
+        <div class="field field-full">
+          <label for="notes" data-hint="(optioneel)">Opmerkingen voor de apotheker</label>
+          <textarea id="notes" name="notes" placeholder="Bijv. allergieën, dosering-wensen, of andere bijzonderheden."></textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-wrap">
+        <p class="submit-note">
+          Door te versturen gaat u akkoord met onze <a href="#" style="color: var(--accent); text-decoration: underline;">privacyverklaring</a>. Uw gegevens worden veilig verwerkt.
+        </p>
+        <button type="submit" class="btn-primary">Aanvraag versturen →</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Sidebar -->
+  <aside>
+
+    <div class="side-card side-dark">
+      <h3>Hoe werkt het <em>precies?</em></h3>
+      <ol class="side-steps">
+        <li class="side-step">
+          <div class="side-step-num">1</div>
+          <div class="side-step-text">
+            <strong>U vult het formulier in</strong>
+            Geef aan welke medicijnen u nodig heeft.
+          </div>
+        </li>
+        <li class="side-step">
+          <div class="side-step-num">2</div>
+          <div class="side-step-text">
+            <strong>Wij vragen het recept aan</strong>
+            Bij uw huisarts — geheel zonder gedoe.
+          </div>
+        </li>
+        <li class="side-step">
+          <div class="side-step-num">3</div>
+          <div class="side-step-text">
+            <strong>Medicijnen klaargezet</strong>
+            Volgende werkdag vanaf 11:00 uur.
+          </div>
+        </li>
+        <li class="side-step">
+          <div class="side-step-num">4</div>
+          <div class="side-step-text">
+            <strong>Ophalen of bezorgen</strong>
+            U kiest wat u het best uitkomt.
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="side-card">
+      <h3>Wilt u zich aanmelden voor de herhaalservice?</h3>
+      <p>Met onze automatische herhaalservice hoeft u nooit meer zelf te bellen of te mailen. Wij regelen het vooraf.</p>
+      <a href="#" style="color: var(--accent); font-weight: 600; font-size: 14px;">Aanmelden voor herhaalservice →</a>
+    </div>
+
+    <div class="contact-card">
+      <h4>Liever bellen?</h4>
+      <div class="contact-line">📞 010 – 425 90 33</div>
+      <div class="contact-line">✉ mathenesserapotheek@ezorg.nl</div>
+      <div class="contact-line" style="margin-top: 12px; font-size: 13px;">We spreken Nederlands, Arabisch, Berbers, Turks, Hindi, Surinaams en Engels.</div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>© 2010 — 2026 Mathenesser Apotheek · <a href="#" style="color: var(--gold);">Privacyverklaring</a></div>
+    <div>HKZ gecertificeerd · SSL beveiligd</div>
+  </div>
+</footer>
+
+</body>
+</html>
